@@ -1,0 +1,12 @@
+# Compiled programs
+baseline
+optimized
+gen_data
+*.o
+*.out
+*.exe
+
+# Generated data and benchmark output
+cases_*.csv
+out_*.txt
+err_*.txt
