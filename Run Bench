@@ -1,0 +1,37 @@
+# Usage: ./run_bench.sh [COUNTRY] [INCOME_THRESHOLD] [RUNS]
+set -euo pipefail
+
+COUNTRY="${1:-Mexico}"
+THRESHOLD="${2:-30000}"
+RUNS="${3:-5}"
+SEED=42
+SIZES=(100000 1000000 4000000)
+
+CFLAGS="-Wall -O2"
+gcc $CFLAGS gen_data.c -o gen_data
+gcc $CFLAGS baseline.c -o baseline
+gcc $CFLAGS optimized.c -o optimized
+
+printf "%-10s %-14s %-14s %-10s %-12s %-12s %s\n" \
+    "records" "baseline_ms" "optimized_ms" "speedup" "allocs_base" "allocs_opt" "output"
+
+for n in "${SIZES[@]}"; do
+    csv="cases_${n}.csv"
+    [ -f "$csv" ] || ./gen_data "$n" "$SEED" > "$csv"
+
+    ./baseline  "$csv" "$COUNTRY" "$THRESHOLD" "$RUNS" > "out_base_${n}.txt" 2> "err_base_${n}.txt"
+    ./optimized "$csv" "$COUNTRY" "$THRESHOLD" "$RUNS" > "out_opt_${n}.txt"  2> "err_opt_${n}.txt"
+
+    b=$(grep '^query_median_ms=' "err_base_${n}.txt" | cut -d= -f2)
+    o=$(grep '^query_median_ms=' "err_opt_${n}.txt"  | cut -d= -f2)
+    ab=$(grep '^heap_allocations_during_load=' "err_base_${n}.txt" | cut -d= -f2)
+    ao=$(grep '^heap_allocations_during_load=' "err_opt_${n}.txt"  | cut -d= -f2)
+    speed=$(awk -v b="$b" -v o="$o" 'BEGIN { if (o > 0) printf "%.1fx", b / o; else print "n/a" }')
+
+    if diff -q "out_base_${n}.txt" "out_opt_${n}.txt" > /dev/null; then
+        verdict="MATCH"
+    else
+        verdict="MISMATCH"
+    fi
+    printf "%-10s %-14s %-14s %-10s %-12s %-12s %s\n" "$n" "$b" "$o" "$speed" "$ab" "$ao" "$verdict"
+done
