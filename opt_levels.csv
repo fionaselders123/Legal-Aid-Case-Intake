@@ -1,0 +1,4 @@
+level,baseline_ms,optimized_ms,speedup,optimized_vs_O0
+-O0,104.658,12.471,8.4,1.00
+-O2,87.464,5.568,15.7,2.24
+-O3,88.540,5.580,15.9,2.23

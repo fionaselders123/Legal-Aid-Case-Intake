@@ -1,0 +1,5 @@
+threshold,variant,query_ms,load_ms,speedup_vs_baseline,output
+30000,baseline,85.1175,1485.48,1.0,MATCH
+30000,production,5.5045,1490.43,15.5,MATCH
+30000,branchless,7.685,1513.24,11.1,MATCH
+30000,cluster,0.5815,1387.64,146.5,MATCH

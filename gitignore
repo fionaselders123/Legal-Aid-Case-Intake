@@ -1,0 +1,16 @@
+# Compiled programs
+build/
+baseline
+optimized
+gen_data
+*.o
+*.out
+*.exe
+
+# Generated data (recreate with gen_data or run_bench.sh)
+data/
+cases_*.csv
+
+# Valgrind / profiler output
+cachegrind.out.*
+*.cg
