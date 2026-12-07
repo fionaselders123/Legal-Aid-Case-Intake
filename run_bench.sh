@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 # run_bench.sh - benchmark baseline vs optimized across input sizes.
 #
 # Usage:  ./run_bench.sh [COUNTRY] [INCOME_THRESHOLD] [RUNS]

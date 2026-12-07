@@ -1,5 +1,5 @@
-Cachegrind summary (simulated caches and branch predictor, not real hardware counters)
-=====================================================================================
+Cachegrind summary
+
 Command:   valgrind --tool=cachegrind --cache-sim=yes --branch-sim=yes \
              --I1=32768,8,64 --D1=49152,12,64 --LL=4194304,16,64 \
              ./baseline_g data/cases_1000000.csv Mexico 30000 1      (and ./optimized_g)
@@ -8,16 +8,16 @@ Built with gcc -g -O2. runs=1 means each program runs the query twice
 (2,000,000 record visits). Numbers are for the query code only (run_query and, for
 the baseline, the strcmp it calls), not for loading the file.
 
-                              baseline (run_query + strcmp)   optimized (run_query)   ratio
-instructions executed         78.7 M   (39 per record)         10.3 M  (5.2 per record)   7.6x fewer
-data reads                    17.1 M   (8.5 per record)         2.19 M  (1.1 per record)   7.8x fewer
-D1 read misses                2.37 M   (1.2 per record)         0.137 M (0.07 per record)  17x fewer
-last-level read misses        2.36 M                            0.108 M                    22x fewer
-conditional branches          10.9 M                            4.10 M                     2.7x fewer
-mispredicted branches         0.93 M   (0.47 per record)        0.130 M (0.065 per record) 7.2x fewer
+                        baseline (run_query + strcmp)   optimized (run_query)           ratio
+instructions executed     78.7 M   (39 per record)         10.3 M  (5.2 per record)   7.6x fewer
+data reads                 17.1 M   (8.5 per record)         2.19 M  (1.1 per record)   7.8x fewer
+D1 read misses            2.37 M   (1.2 per record)         0.137 M (0.07 per record)  17x fewer
+last-level read misses     2.36 M                            0.108 M                    22x fewer
+conditional branches        10.9 M                            4.10 M                     2.7x fewer
+mispredicted branches     0.93 M   (0.47 per record)        0.130 M (0.065 per record) 7.2x fewer
 
 baseline detail:   run_query.constprop.0  Ir 21.6M Dr 6.4M D1mr 0.352M Bcm 0.154M
-                   __strcmp_avx2          Ir 57.1M Dr 10.7M D1mr 2.02M Bcm 0.780M
+             __strcmp_avx2          Ir 57.1M Dr 10.7M D1mr 2.02M Bcm 0.780M
 optimized detail:  run_query              Ir 10.3M Dr 2.19M D1mr 0.137M Bcm 0.130M
 
 Simulated cache: D1 48 KiB 12-way, LL 4 MiB 16-way, 64-byte lines.

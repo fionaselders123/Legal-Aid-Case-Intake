@@ -20,7 +20,6 @@ Full analysis is in the project document.
 ## Files
 
 | Path | Purpose |
-| --- | --- |
 | `baseline.c`, `optimized.c`, `case_csv.h` | the two implementations and shared parsing code |
 | `gen_data.c` | deterministic synthetic data generator (same count and seed give the same file) |
 | `run_bench.sh` | benchmark across input sizes, writes `results/benchmark_thr<T>.csv` |

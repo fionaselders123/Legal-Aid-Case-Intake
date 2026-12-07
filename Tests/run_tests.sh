@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 # tests/run_tests.sh - correctness and edge-case tests for baseline and optimized.
 #
 # Usage (from the repo root):  ./tests/run_tests.sh

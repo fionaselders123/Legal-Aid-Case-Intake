@@ -1,6 +1,4 @@
 """plot_results.py - draw charts from results/*.csv (needs matplotlib).
-
-Usage: python3 plot_results.py
 Writes results/scaling.png (query time vs records) and results/opt_levels.png.
 """
 import csv

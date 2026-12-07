@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 # run_levels.sh - compare compiler optimization levels (-O0, -O2, -O3).
 #
 # Usage:  ./run_levels.sh [COUNTRY] [INCOME_THRESHOLD] [RUNS]

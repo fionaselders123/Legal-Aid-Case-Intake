@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 # experiments/run_variants.sh - compare the production query loop with two experiments.
 #
 #   production  branching loop over four columns            (optimized.c as shipped)
